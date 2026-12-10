@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  actions: write # the enable call at the end
 
 concurrency:
   group: live-images
@@ -48,3 +49,11 @@ jobs:
           git add -A
           git commit -q -m "Draw the live profile images"
           git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
+
+      # GitHub pauses this schedule after 60 days without activity in the repo, and these
+      # pushes to `output` may not count. Enabling the workflow again is how
+      # keepalive-workflow avoids that; GitHub does not document that it resets the count.
+      - name: Keep the daily schedule enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/live.yml/enable"

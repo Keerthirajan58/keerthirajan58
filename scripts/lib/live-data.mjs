@@ -1,6 +1,6 @@
 // Fetches the live numbers the daily workflow draws: languages across my public
-// repositories, contributions in the last year, the status of my open-source pull
-// requests, and the latest bugbout release. Uses only Node's built-in fetch.
+// repositories, contributions in the last year, my pull requests to other people's
+// public repositories, and the latest bugbout release. Uses only Node's built-in fetch.
 // Needs GITHUB_TOKEN (the workflow's token is enough; locally, `GH_TOKEN=$(gh auth token)`).
 const API = "https://api.github.com";
 
@@ -72,22 +72,34 @@ async function languages(login) {
   return { repos, list };
 }
 
-async function pullRequests(list) {
-  return Promise.all(
-    list.map(async (p) => {
-      const pr = await gh(`/repos/${p.repo}/pulls/${p.number}`);
-      const status = pr.merged_at ? "merged" : pr.state === "open" ? (pr.draft ? "draft" : "open") : "closed";
-      return {
-        ...p,
-        url: pr.html_url,
-        title: pr.title,
-        status,
-        openedAt: pr.created_at,
-        mergedAt: pr.merged_at,
-        closedAt: pr.closed_at,
-      };
-    }),
-  );
+/**
+ * My pull requests to public repositories I do not own, found by search, so a new one
+ * shows up on the next run without editing anything. `is:public` keeps a local run with
+ * a personal token to what the workflow's token sees.
+ */
+async function pullRequests(login) {
+  const q = `type:pr is:public author:${login} -user:${login}`;
+  const items = [];
+  for (let page = 1; ; page++) {
+    const res = await gh(`/search/issues?${new URLSearchParams({ q, per_page: "100", page: String(page) })}`);
+    // Partial results would draw wrong counts. Failing here keeps yesterday's images.
+    if (res.incomplete_results) throw new Error(`Search for "${q}" returned incomplete results`);
+    items.push(...res.items);
+    if (res.items.length < 100) break;
+  }
+  return items.map((it) => {
+    const mergedAt = it.pull_request?.merged_at || null;
+    return {
+      repo: it.repository_url.slice(`${API}/repos/`.length),
+      number: it.number,
+      url: it.html_url,
+      title: it.title,
+      status: mergedAt ? "merged" : it.state === "open" ? (it.draft ? "draft" : "open") : "closed",
+      openedAt: it.created_at,
+      mergedAt,
+      closedAt: it.closed_at,
+    };
+  });
 }
 
 async function pypi(name) {
@@ -106,7 +118,7 @@ export async function fetchLive(profile, now = new Date()) {
       console.warn("Contributions unavailable:", e.message);
       return null;
     }),
-    pullRequests(profile.openSource || []),
+    pullRequests(profile.login),
     profile.package?.name ? pypi(profile.package.name) : null,
   ]);
   return {

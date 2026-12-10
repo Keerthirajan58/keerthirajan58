@@ -348,6 +348,60 @@
       "number": 246,
       "project": "Nebari",
       "summary": "Configurable shared memory for JupyterHub pods"
+    },
+    {
+      "repo": "nebari-dev/llm-serving-pack",
+      "number": 249,
+      "project": "Nebari",
+      "summary": "Reject image mappings without a repository"
+    },
+    {
+      "repo": "nebari-dev/nebari-infrastructure-core",
+      "number": 772,
+      "project": "Nebari",
+      "summary": "Keep Keycloak redirect URIs in sync"
+    },
+    {
+      "repo": "nebari-dev/llm-serving-pack",
+      "number": 251,
+      "project": "Nebari",
+      "summary": "Test that operator roles cover the EPP Role"
+    },
+    {
+      "repo": "nebari-dev/nebari-infrastructure-core",
+      "number": 775,
+      "project": "Nebari",
+      "summary": "Keep the Argo CD OIDC secret stable"
+    },
+    {
+      "repo": "nebari-dev/nebari-infrastructure-core",
+      "number": 778,
+      "project": "Nebari",
+      "summary": "Stop upgrading Argo CD on every deploy"
+    },
+    {
+      "repo": "humic-labs/dnaforge-app",
+      "number": 52,
+      "project": "DNAForge",
+      "summary": "Tests for tab-separated FASTA headers"
+    },
+    {
+      "repo": "nebari-dev/llm-serving-pack",
+      "number": 310,
+      "project": "Nebari",
+      "summary": "Keep a model Starting until its picker is ready"
+    },
+    {
+      "repo": "nebari-dev/llm-serving-pack",
+      "number": 330,
+      "project": "Nebari",
+      "summary": "Show token counts for unpriced models"
+    },
+    {
+      "repo": "nebari-dev/llm-serving-pack",
+      "number": 331,
+      "project": "Nebari",
+      "summary": "Run the dev tooling on macOS"
     }
   ],
   "package": {

@@ -18,9 +18,11 @@ version (the README's `<picture>` picks one to match the viewer's GitHub theme).
     A `["---"]` row starts a new group of rows.
   - Keep `typing` to one line. A README image has no pause button, so its motion must end within
     5 s (WCAG 2.2.2); the build stops if the typing would run longer.
-- **Pull requests:** `openSource` in `data/profile.json` lists them, and the live image fetches each
-  one's status. When you add one, add its link to the README's "Pull requests:" line too, since an
-  image cannot hold links.
+- **Pull requests:** the live image finds them by searching GitHub for my pull requests to public
+  repositories I do not own, so a new one appears after the next run. `openSource` in
+  `data/profile.json` only gives each a short summary; one without a summary shows its title, minus
+  a prefix like `fix(operator):`. Images cannot hold links, so the README links the text version,
+  which links every pull request.
 - **Alt text:** the README describes each image in its alt text, by hand. When you change a card, a
   banner row, the typing line or `focus`, update the matching alt in README.md in the same commit.
 - **Live images:** [`.github/workflows/live.yml`](../.github/workflows/live.yml) fetches fresh GitHub
@@ -31,7 +33,9 @@ version (the README's `<picture>` picks one to match the viewer's GitHub theme).
   same numbers as text, which the README links under each image. Languages are averaged per
   repository, so one large repository cannot outweigh the rest.
   GitHub pauses the daily schedule after 60 days without activity in this repo, and the images then
-  keep their last "Updated" date. To restart it: Actions > Live images > Enable workflow (or
+  keep their last "Updated" date. Each run enables the workflow again through the API, which is
+  how keepalive-workflow avoids the pause; GitHub does not document that it resets the count. If
+  the date goes stale anyway, restart it: Actions > Live images > Enable workflow (or
   `gh workflow enable live.yml`), then Run workflow.
 - **Text** is drawn from glyph outlines in `lib/glyphs.json` (JetBrains Mono, Inter and Unbounded, all under
   the SIL Open Font License; see `fonts/`), so it looks the same everywhere: GitHub serves README images

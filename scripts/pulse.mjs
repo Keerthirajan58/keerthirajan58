@@ -6,7 +6,7 @@
 // Two layouts share one sheet. The wide one (tiles and the pull-request list) is the
 // default. When the image is shown narrower than BREAKPOINT css px (a phone), a media
 // query swaps in a compact grid of the same tiles at sizes that stay readable there; the
-// README's links under the image list the pull requests. Renderers without CSS keep
+// text version linked under the image lists the pull requests. Renderers without CSS keep
 // the wide layout.
 import { createText } from "./lib/text.mjs";
 import { svgDoc, rect, n } from "./lib/svg.mjs";
@@ -23,12 +23,14 @@ const WIDE = {
 const COMPACT = { pad: 40, hero: 84, value: 60, valueMin: 40, label: 34, colGap: 40 };
 
 
+// In this order in the list, so the rows the sheet has room for go to merged work first.
 const STATUS = {
   merged: { label: "Merged", fg: "good", bg: "goodWash", icon: "check" },
   open: { label: "In review", fg: "navy", bg: "navyWash", icon: "clock" },
   draft: { label: "Draft", fg: "textSoft", bg: "raised", icon: "dots" },
   closed: { label: "Closed", fg: "muted", bg: "raised", icon: "cross" },
 };
+const RANK = Object.fromEntries(Object.keys(STATUS).map((s, i) => [s, i]));
 
 const probe = createText(); // measuring and cleaning only; each document draws with its own
 const ref = (p) => `${p.owner ? `${p.owner}/` : ""}${p.name}#${p.number}`;
@@ -39,6 +41,14 @@ const toDate = (iso) => {
 };
 const count = (v) =>
   v == null || !Number.isFinite(+v) ? "—" : String(Math.round(+v)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+/** A pull request title as a summary: without a "[BFCL]" tag or a "fix(operator):" prefix. */
+const plainTitle = (title) => {
+  const s = String(title ?? "")
+    .replace(/^\s*\[[^\]]*\]\s*/, "")
+    .replace(/^[a-z]+(\([^)]*\))?!?:\s*/i, "");
+  return s.charAt(0).toUpperCase() + s.slice(1);
+};
 
 /** Keeps the characters a font can draw (accents fold to their base letter; the rest drop). */
 function clean(str, font) {
@@ -70,14 +80,14 @@ function buildModel(profile, live) {
         owner: clean(slash > 0 ? repo.slice(0, slash) : "", "mono"),
         name: clean(slash > 0 ? repo.slice(slash + 1) : repo, "mono"),
         number: clean(p.number, "mono"),
-        summary: clean(curated.get(key(p.repo, p.number))?.summary || p.title || p.summary || "", "sans"),
+        summary: clean(curated.get(key(p.repo, p.number))?.summary || plainTitle(p.title) || p.summary || "", "sans"),
         date: monthYear(shown, profile.timeZone),
         time: shown ? shown.getTime() : -Infinity,
         repo: repo.toLowerCase(),
         url: p.url || `https://github.com/${repo}/pull/${p.number}`,
       };
     })
-    .sort((a, b) => b.time - a.time || (+b.number || 0) - (+a.number || 0));
+    .sort((a, b) => RANK[a.status] - RANK[b.status] || b.time - a.time || (+b.number || 0) - (+a.number || 0));
 
   const merged = prs.filter((p) => p.status === "merged").length;
   // Drafts are not in review yet on GitHub, so this counts open, ready-for-review PRs only
@@ -394,7 +404,7 @@ function markdown(m) {
   for (const t of m.tiles) out.push(`- ${t.label}: ${t.parts.map((p) => p.s).join("").trim()}`);
   out.push("");
   if (m.prs.length) {
-    out.push("My upstream pull requests, newest first:", "", "| Status | Pull request | Summary | Month |", "| --- | --- | --- | --- |");
+    out.push("My upstream pull requests, merged ones first, each group newest first:", "", "| Status | Pull request | Summary | Month |", "| --- | --- | --- | --- |");
     for (const p of m.prs) out.push(`| ${STATUS[p.status].label} | [${cell(ref(p))}](${p.url}) | ${cell(p.summary)} | ${p.date || "—"} |`);
   } else out.push("No upstream pull requests yet.");
   out.push("", `${m.footer}.`);

@@ -42,12 +42,10 @@
 ## Open source 🌱
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Keerthirajan58/keerthirajan58/output/pulse-dark.svg">
-  <img src="https://raw.githubusercontent.com/Keerthirajan58/keerthirajan58/output/pulse-light.svg" width="100%" alt="My open-source activity from GitHub and PyPI, refreshed daily: contributions in the last year, pull requests merged upstream, pull requests in review, upstream repositories and the latest bugbout release, then my upstream pull requests, newest first, each with its status (such as Merged or In review), repository, summary and month. A text version is linked below.">
+  <img src="https://raw.githubusercontent.com/Keerthirajan58/keerthirajan58/output/pulse-light.svg" width="100%" alt="My open-source activity from GitHub and PyPI, refreshed daily: contributions in the last year, pull requests merged upstream, pull requests in review, upstream repositories and the latest bugbout release, then up to seven of my upstream pull requests, merged ones first and each group newest first, each with its status (such as Merged or In review), repository, summary and month. A text version that links every pull request is linked below.">
 </picture>
 
-<sub>Pull requests: [nebari-dev/llm-serving-pack#179](https://github.com/nebari-dev/llm-serving-pack/pull/179) · [openteams-ai/collab-hub-pack#79](https://github.com/openteams-ai/collab-hub-pack/pull/79) · [nebari-dev/nebi#567](https://github.com/nebari-dev/nebi/pull/567) · [ShishirPatil/gorilla#1365](https://github.com/ShishirPatil/gorilla/pull/1365) · [nebari-dev/data-science-pack#246](https://github.com/nebari-dev/data-science-pack/pull/246) · [nebari-dev/llm-serving-pack#186](https://github.com/nebari-dev/llm-serving-pack/pull/186)</sub>
-
-<sub>[Text version of this card](https://github.com/Keerthirajan58/keerthirajan58/blob/output/live.md#open-source)</sub>
+<sub>[Text version of this card, with a link to each pull request](https://github.com/Keerthirajan58/keerthirajan58/blob/output/live.md#open-source)</sub>
 
 ## Signals 📡
 <picture>
