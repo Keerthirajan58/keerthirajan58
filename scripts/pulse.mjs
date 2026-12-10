@@ -74,7 +74,8 @@ function buildModel(profile, live) {
     .map((p) => {
       const repo = String(p.repo);
       const slash = repo.indexOf("/");
-      const shown = toDate(p.status === "merged" ? p.mergedAt : p.openedAt);
+      // A finished pull request shows when it finished; an open one, when it opened.
+      const shown = toDate(p.status === "merged" ? p.mergedAt : p.status === "closed" ? p.closedAt : p.openedAt);
       return {
         status: p.status,
         owner: clean(slash > 0 ? repo.slice(0, slash) : "", "mono"),
