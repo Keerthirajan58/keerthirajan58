@@ -1,0 +1,248 @@
+{
+  "fetchedAt": "2026-12-12T00:37:46.346Z",
+  "login": "Keerthirajan58",
+  "contributionsLastYear": 482,
+  "languages": {
+    "repos": 21,
+    "list": [
+      {
+        "name": "Python",
+        "share": 0.403612
+      },
+      {
+        "name": "HTML",
+        "share": 0.177164
+      },
+      {
+        "name": "Jupyter Notebook",
+        "share": 0.158475
+      },
+      {
+        "name": "Kotlin",
+        "share": 0.092436
+      },
+      {
+        "name": "CSS",
+        "share": 0.048662
+      },
+      {
+        "name": "Dart",
+        "share": 0.042132
+      },
+      {
+        "name": "TypeScript",
+        "share": 0.039487
+      },
+      {
+        "name": "JavaScript",
+        "share": 0.036084
+      },
+      {
+        "name": "Shell",
+        "share": 0.000646
+      },
+      {
+        "name": "Makefile",
+        "share": 0.000579
+      },
+      {
+        "name": "Cython",
+        "share": 0.000316
+      },
+      {
+        "name": "Ruby",
+        "share": 0.000155
+      },
+      {
+        "name": "Dockerfile",
+        "share": 0.000094
+      },
+      {
+        "name": "PowerShell",
+        "share": 0.000045
+      },
+      {
+        "name": "Swift",
+        "share": 0.000041
+      },
+      {
+        "name": "Roff",
+        "share": 0.000039
+      },
+      {
+        "name": "Rust",
+        "share": 0.000017
+      },
+      {
+        "name": "Tree-sitter Query",
+        "share": 0.00001
+      },
+      {
+        "name": "C++",
+        "share": 0.000004
+      },
+      {
+        "name": "Objective-C",
+        "share": 0.000002
+      }
+    ]
+  },
+  "pullRequests": [
+    {
+      "repo": "nebari-dev/llm-serving-pack",
+      "number": 331,
+      "url": "https://github.com/nebari-dev/llm-serving-pack/pull/331",
+      "title": "fix(dev): run the dev tooling on macOS's bash 3.2 and require BuildKit",
+      "status": "merged",
+      "openedAt": "2026-12-08T22:46:57Z",
+      "mergedAt": "2026-12-10T08:23:13Z",
+      "closedAt": "2026-12-10T08:23:13Z"
+    },
+    {
+      "repo": "nebari-dev/llm-serving-pack",
+      "number": 330,
+      "url": "https://github.com/nebari-dev/llm-serving-pack/pull/330",
+      "title": "fix(usage-console): count tokens for every model resource",
+      "status": "merged",
+      "openedAt": "2026-12-08T19:20:42Z",
+      "mergedAt": "2026-12-10T08:23:08Z",
+      "closedAt": "2026-12-10T08:23:08Z"
+    },
+    {
+      "repo": "nebari-dev/llm-serving-pack",
+      "number": 310,
+      "url": "https://github.com/nebari-dev/llm-serving-pack/pull/310",
+      "title": "fix(operator): keep an LLMModel Starting until its endpoint picker is ready",
+      "status": "merged",
+      "openedAt": "2026-12-02T22:04:24Z",
+      "mergedAt": "2026-12-04T09:26:09Z",
+      "closedAt": "2026-12-04T09:26:09Z"
+    },
+    {
+      "repo": "nebari-dev/nebari-infrastructure-core",
+      "number": 778,
+      "url": "https://github.com/nebari-dev/nebari-infrastructure-core/pull/778",
+      "title": "fix(argocd): skip the Argo CD upgrade based on the newest Helm revision",
+      "status": "open",
+      "openedAt": "2026-11-15T23:54:47Z",
+      "mergedAt": null,
+      "closedAt": null
+    },
+    {
+      "repo": "humic-labs/dnaforge-app",
+      "number": 52,
+      "url": "https://github.com/humic-labs/dnaforge-app/pull/52",
+      "title": "test: cover tab-separated FASTA headers and parseFasta's complete mode",
+      "status": "open",
+      "openedAt": "2026-11-15T00:37:37Z",
+      "mergedAt": null,
+      "closedAt": null
+    },
+    {
+      "repo": "nebari-dev/llm-serving-pack",
+      "number": 251,
+      "url": "https://github.com/nebari-dev/llm-serving-pack/pull/251",
+      "title": "test(operator): check that the operator ClusterRoles hold every EPP Role rule",
+      "status": "merged",
+      "openedAt": "2026-11-13T19:07:24Z",
+      "mergedAt": "2026-12-10T08:39:13Z",
+      "closedAt": "2026-12-10T08:39:13Z"
+    },
+    {
+      "repo": "nebari-dev/nebari-infrastructure-core",
+      "number": 775,
+      "url": "https://github.com/nebari-dev/nebari-infrastructure-core/pull/775",
+      "title": "fix(argocd): keep the ArgoCD OIDC client secret stable across deploys",
+      "status": "merged",
+      "openedAt": "2026-11-13T09:35:35Z",
+      "mergedAt": "2026-11-13T15:45:30Z",
+      "closedAt": "2026-11-13T15:45:30Z"
+    },
+    {
+      "repo": "nebari-dev/nebari-infrastructure-core",
+      "number": 772,
+      "url": "https://github.com/nebari-dev/nebari-infrastructure-core/pull/772",
+      "title": "fix(keycloak): reconcile OIDC client redirect URIs on every realm-setup run",
+      "status": "open",
+      "openedAt": "2026-11-12T23:01:28Z",
+      "mergedAt": null,
+      "closedAt": null
+    },
+    {
+      "repo": "nebari-dev/llm-serving-pack",
+      "number": 249,
+      "url": "https://github.com/nebari-dev/llm-serving-pack/pull/249",
+      "title": "fix(operator): fail the default image check on a mapping without a repository",
+      "status": "merged",
+      "openedAt": "2026-11-12T18:42:10Z",
+      "mergedAt": "2026-12-10T08:36:12Z",
+      "closedAt": "2026-12-10T08:36:12Z"
+    },
+    {
+      "repo": "nebari-dev/nebi",
+      "number": 567,
+      "url": "https://github.com/nebari-dev/nebi/pull/567",
+      "title": "Support digest-pinned OCI imports",
+      "status": "closed",
+      "openedAt": "2026-09-07T03:56:26Z",
+      "mergedAt": null,
+      "closedAt": "2026-12-10T08:45:00Z"
+    },
+    {
+      "repo": "ShishirPatil/gorilla",
+      "number": 1365,
+      "url": "https://github.com/ShishirPatil/gorilla/pull/1365",
+      "title": "[BFCL] Defer qwen_agent import until handler initialization",
+      "status": "open",
+      "openedAt": "2026-09-04T23:56:04Z",
+      "mergedAt": null,
+      "closedAt": null
+    },
+    {
+      "repo": "openteams-ai/collab-hub-pack",
+      "number": 79,
+      "url": "https://github.com/openteams-ai/collab-hub-pack/pull/79",
+      "title": "Test frame-group reconciliation against live PostgreSQL",
+      "status": "merged",
+      "openedAt": "2026-09-04T20:05:00Z",
+      "mergedAt": "2026-09-15T09:46:59Z",
+      "closedAt": "2026-09-15T09:47:00Z"
+    },
+    {
+      "repo": "nebari-dev/data-science-pack",
+      "number": 246,
+      "url": "https://github.com/nebari-dev/data-science-pack/pull/246",
+      "title": "feat: configure shared memory for singleuser pods",
+      "status": "open",
+      "openedAt": "2026-09-04T06:58:19Z",
+      "mergedAt": null,
+      "closedAt": null
+    },
+    {
+      "repo": "nebari-dev/llm-serving-pack",
+      "number": 186,
+      "url": "https://github.com/nebari-dev/llm-serving-pack/pull/186",
+      "title": "fix: restore the default Endpoint Picker image",
+      "status": "merged",
+      "openedAt": "2026-09-04T05:12:13Z",
+      "mergedAt": "2026-11-11T10:28:16Z",
+      "closedAt": "2026-11-11T10:28:16Z"
+    },
+    {
+      "repo": "nebari-dev/llm-serving-pack",
+      "number": 179,
+      "url": "https://github.com/nebari-dev/llm-serving-pack/pull/179",
+      "title": "fix(operator): report passthrough credential status",
+      "status": "merged",
+      "openedAt": "2026-09-01T08:18:25Z",
+      "mergedAt": "2026-10-05T09:52:28Z",
+      "closedAt": "2026-10-05T09:52:28Z"
+    }
+  ],
+  "package": {
+    "name": "bugbout",
+    "version": "0.1.1",
+    "uploaded": "2026-11-10T01:16:26.637091Z",
+    "url": "https://pypi.org/project/bugbout/"
+  }
+}
